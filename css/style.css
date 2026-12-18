@@ -1,0 +1,265 @@
+*{
+box-sizing: border-box;
+list-style: none;
+text-decoration: none;
+}
+
+html {
+  scrollbar-gutter: auto !important;
+  overflow-y: auto !important;
+}
+
+body.Index {
+  background: linear-gradient(rgba(0, 0, 0, 0.555), rgba(0, 0, 0, 0.5)),url("../img/background.jpg.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+
+.logo {
+  height: 130px;
+  margin: -35px 0 -35px -20px;
+}
+
+
+#navbar{
+background-color:#c1c3d800;
+height: 90px;  
+}
+ 
+
+.ButtonRegistration button{
+padding: 20px;
+border-radius: 100px;
+border: 3px ; 
+background-color: #fdfbf93f;
+color: #ffffff;
+}
+
+ .ButtonRegistration button:hover {
+  background-color:#1b8072d7;          
+}
+
+.dialog{
+    background-color: #ffffff2a;
+}
+
+.dialog:not([open]) {
+  display: none;
+}
+
+.form-error { 
+  color: #c0392b; 
+  font-size: 0.9rem; 
+  font-weight: 600;
+ }
+
+
+.arrow-point {
+  display: inline-block;
+  animation: arrow-point 1.2s ease-in-out infinite;
+}
+
+@keyframes arrow-point {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(12px); }
+}
+
+
+/* Home page */
+.hero {
+  background: linear-gradient(rgba(70, 68, 68, 0.363), rgba(43, 42, 42, 0.377)),url("../img/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.nav-btn {
+  color: #222;
+  border-radius: 80px;
+}
+
+.nav-btn:hover {
+  background-color: #1b8072;
+  color: #fff;
+}  
+
+.search-card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.color-Flights {
+  background-color: #fffbfbbd;
+ border-radius: 80px;
+}
+
+.color-Flights .nav-link.active {
+  /* background-color: #405179d8; */
+    background-color:#1b8072d7;          
+  color: #fff;
+}
+
+.stylesearch{
+  background-color: #1b8072 ;
+  color: #fff ;
+} 
+
+.date-field {
+  position: relative;
+}
+.date-field > label {
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  z-index: 2;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1a7f72;
+  background: #fff;
+  pointer-events: none;
+}
+/* Top destinations */
+
+.dest-row {
+  overflow: hidden;
+  padding: 8px 0;
+  direction: ltr;
+}
+
+.dest-track {
+  width: max-content;
+  animation: move-cards 40s linear infinite;
+}
+
+.dest-track .dest-card {
+  margin-right: 16px;
+}
+
+.dest-row:hover .dest-track {
+  animation-play-state: paused;
+}
+
+@keyframes move-cards {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.dest-card {
+  position: relative;
+  flex: 0 0 350px;   
+  height: 560px;    
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+  transition: transform 0.2s ease;
+}
+
+.dest-card:hover {
+  transform: translateY(-6px);
+}
+
+.dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dest-info {
+position: absolute;
+top: auto;
+right: 0;
+bottom: 0;
+left: 0;  padding: 16px;
+background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+/* Flight&hotelpage */
+
+body.Services {
+   background-color: #ffffff60; 
+  }
+
+.navcolor{
+  color: #ffffff;
+  border-radius: 80px;
+}
+
+.navcolor:hover {
+  background-color: #1b8072;
+  color: #55bdb1;
+}  
+
+.colornav {
+  background-color: #1b8072;
+ border-radius: 80px;
+}
+
+.results-nav {
+  background-color: #1D3A36;
+  height: 90px;
+}
+
+#searchBar {
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); 
+}
+
+#searchBar .form-label {
+font-size: 14px;
+color: #6b6b6b;
+ margin-bottom: 2px;
+ }
+
+
+#searchBar .menu { 
+max-height: 240px; 
+overflow-y: auto;
+ }
+
+.sort-tab.active {
+   border-color: #1D3A36 !important;
+   box-shadow: inset 0 -3px 0 #1D3A36; 
+  }
+
+#filters .filter-group + .filter-group { 
+  border-top: 1px solid #eee; 
+  padding-top: 16px; 
+}
+
+#filters input[type="checkbox"] { 
+  accent-color: #1D3A36;
+ }
+
+ .resetcolor{
+  color:  #36756d;
+ }
+ 
+#filters .form-range {
+   accent-color: #53aca0;
+   }
+
+.flight-card {
+   transition: box-shadow 0.2s ease; 
+  }
+
+.flight-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+ }
+
+.hotel-img {
+  height: 140px;
+  object-fit: cover;
+  background-color: #e4e0d8;
+}
+
+
+.footer{
+background-color:#1b6359 ;
+}

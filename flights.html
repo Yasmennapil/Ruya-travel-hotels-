@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruya - Flights</title>
+    <link rel="icon" href="./img/5.png">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="Services">
+
+<!-- Start navbar section -->
+<nav id="navbar" class="navbar results-nav align-items-center">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img class="logo" src="./img/black.png" alt="Ruya">
+      </a>
+
+<div class=" d-flex align-items-center gap-2 ">
+  <a href="home.html" class="color-Flights navcolor colornav fs-lg fw-semibold px-10 py-3 my-5">HOME</a>
+  <a href="home.html#faq" class="color-Flights navcolor colornav fs-lg fw-semibold px-10 py-3 my-5">FAQs</a>
+  <a href="#" onclick="Tawk_API.maximize(); return false;" class="color-Flights navcolor colornav fs-lg fw-semibold px-10 py-3 my-5">Support</a>
+</div>
+    </div>
+  </nav>
+<!-- End navbar section -->
+
+<!--Start searchBar -->
+<div class="bg-white border py-4 my-8" id="searchBar">
+<div class="container">
+
+<div class="fs-md fw-semibold">
+<label><input type="radio" name="trip" id="oneway" value="oneway"> One-way</label>
+<label><input type="radio" name="trip" id="roundtrip" value="roundtrip" checked> Round-trip</label>
+</div>
+
+<div class="row g-2 align-items-end">
+<div class="col-12 md:col-3 position-relative">
+  <label for="fromInput" class="form-label">From</label>
+  <input type="text" id="fromInput" class="form-control" placeholder="From" autocomplete="off" data-bs-toggle="menu">
+  <div class="menu">
+    <button type="button" class="menu-item" data-value="Cairo (CAI)">Cairo (CAI)</button>
+    <button type="button" class="menu-item" data-value="Alexandria (HBE)">Alexandria (HBE)</button>
+    <button type="button" class="menu-item" data-value="Hurghada (HRG)">Hurghada (HRG)</button>
+    <button type="button" class="menu-item" data-value="Sharm El Sheikh (SSH)">Sharm El Sheikh (SSH)</button>
+    <button type="button" class="menu-item" data-value="Luxor (LXR)">Luxor (LXR)</button>
+    <button type="button" class="menu-item" data-value="Dubai (DXB)">Dubai (DXB)</button>
+    <button type="button" class="menu-item" data-value="Riyadh (RUH)">Riyadh (RUH)</button>
+    <button type="button" class="menu-item" data-value="Jeddah (JED)">Jeddah (JED)</button>
+    <button type="button" class="menu-item" data-value="Istanbul (IST)">Istanbul (IST)</button>
+    <button type="button" class="menu-item" data-value="London (LHR)">London (LHR)</button>
+    <button type="button" class="menu-item" data-value="Paris (CDG)">Paris (CDG)</button>
+  </div>
+</div>
+
+<div class="col-12 md:col-3 position-relative">
+  <label for="toInput" class="form-label">To</label>
+  <input type="text" id="toInput" class="form-control" placeholder="To" autocomplete="off" data-bs-toggle="menu">
+  <div class="menu">
+    <button type="button" class="menu-item" data-value="Cairo (CAI)">Cairo (CAI)</button>
+    <button type="button" class="menu-item" data-value="Alexandria (HBE)">Alexandria (HBE)</button>
+    <button type="button" class="menu-item" data-value="Hurghada (HRG)">Hurghada (HRG)</button>
+    <button type="button" class="menu-item" data-value="Sharm El Sheikh (SSH)">Sharm El Sheikh (SSH)</button>
+    <button type="button" class="menu-item" data-value="Luxor (LXR)">Luxor (LXR)</button>
+    <button type="button" class="menu-item" data-value="Dubai (DXB)">Dubai (DXB)</button>
+    <button type="button" class="menu-item" data-value="Riyadh (RUH)">Riyadh (RUH)</button>
+    <button type="button" class="menu-item" data-value="Jeddah (JED)">Jeddah (JED)</button>
+    <button type="button" class="menu-item" data-value="Istanbul (IST)">Istanbul (IST)</button>
+    <button type="button" class="menu-item" data-value="London (LHR)">London (LHR)</button>
+    <button type="button" class="menu-item" data-value="Paris (CDG)">Paris (CDG)</button>
+  </div>
+</div>
+   <div class="col-12 md:col-2">
+  <label for="departDate" class="form-label">Depart</label>
+  <input type="date" id="departDate" class="form-control">
+</div>
+<div class="col-12 md:col-2" id="returnPart">
+   <label for="returnDate" class="form-label">Return</label>
+        <input type="date" id="returnDate" class="form-control">
+      </div>
+      <div class="col-12 md:col-2">
+        <button type="button" id="searchBtn" class="btn-solid stylesearch fs-lg fw-semibold rounded-pill w-100">Search</button>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <select class="form-control w-auto" id="adults">
+        <option>1 Adult</option><option>2 Adults</option><option>3 Adults</option>
+      </select>
+      <select class="form-control w-auto" id="cabin">
+        <option>Economy</option><option>Premium Economy</option>
+        <option>Business</option><option>First Class</option>
+      </select>
+      <label class="d-flex align-items-center gap-2">
+        <input type="checkbox" id="direct"> Direct only
+      </label>
+    </div>
+
+  </div>
+</div>
+ <!-- End searchBar  -->
+
+<div class="container py-4">
+    <div class="row g-4">
+
+<div class="col-12 md:col-3">
+   <aside id="filters" class="bg-white border rounded-4 p-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fs-lg fw-semibold mb-0">Filters</h2>
+    <a href="#" id="resetFilters" class="fs-md fw-semibold resetcolor">Reset</a>
+  </div>
+
+  <div class="filter-group mb-4">
+    <div class="fw-semibold mb-2">Stops</div>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="stops" value="0"> Direct
+    </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="stops" value="1"> 1 stop
+    </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="stops" value="2"> 2+ stops
+    </label>
+  </div>
+
+
+  <div class="filter-group mb-4">
+    <div class="fw-semibold mb-2">Max price</div>
+    <input type="range" class="form-range" id="priceRange" min="1000" max="20000" step="500" value="20000">
+    <div class="fs-sm">Up to EGP <span id="priceValue">20,000</span></div>
+  </div>
+
+  <div class="filter-group mb-4">
+    <div class="fw-semibold mb-2">Airlines</div>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="airline" value="EgyptAir"> EgyptAir
+    </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="airline" value="Emirates"> Emirates
+    </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="airline" value="Saudia"> Saudia
+    </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="airline" value="Qatar Airways"> Qatar Airways
+    </label>
+  </div>
+
+ 
+  <div class="filter-group">
+    <div class="fw-semibold mb-2">Departure time</div>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="time" value="morning"> Morning (6am - 12pm)
+    </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="time" value="afternoon"> Afternoon (12pm - 6pm)
+    </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+      <input type="checkbox" name="time" value="evening"> Evening (6pm - 12am)
+    </label>
+  </div>
+
+</aside>
+      </div>
+
+
+<div class="col-12 md:col-9">
+<div id="banner" class="bg-white border rounded-4 p-3 mb-3 d-flex align-items-center gap-3">
+  <i class="fa-solid fa-plane fs-2xl"></i>
+  <div>
+    <div class="fw-semibold" id="routeTitle">Flights</div>
+    <div class="fs-sm" id="routeInfo">Select your preferred flight</div>
+<div class="fs-sm fw-semibold d-none" id="directBadge">
+  <i class="fa-solid fa-circle-check"></i> Direct flights only
+</div>
+  </div>
+</div>
+        <div id="sortTabs" class="row g-2 mb-3">
+  <div class="col-4">
+    <button type="button" class="sort-tab active w-100 text-start bg-white border rounded-3 p-3">
+      <span class="d-block fw-semibold">Recommended</span>
+      <small>EGP 4,500 · 3h 20m</small>
+    </button>
+  </div>
+  <div class="col-4">
+    <button type="button" class="sort-tab w-100 text-start bg-white border rounded-3 p-3">
+      <span class="d-block fw-semibold">Cheapest</span>
+      <small>EGP 3,900 · 6h 10m</small>
+    </button>
+  </div>
+  <div class="col-4">
+    <button type="button" class="sort-tab w-100 text-start bg-white border rounded-3 p-3">
+      <span class="d-block fw-semibold">Fastest</span>
+      <small>EGP 5,200 · 2h 45m</small>
+    </button>
+  </div>
+</div>
+   <div id="flightsList" class="d-flex flex-column gap-3">
+
+
+<div class="flight-card bg-white border rounded-4 p-3" data-airline="EgyptAir" data-price="4500" data-stops="0">
+<div class="row align-items-center g-3">
+<div class="col-12 md:col-2 text-center">
+<i class="fa-solid fa-plane fs-2xl"></i>
+<div class="fs-sm fw-semibold">
+EgyptAir
+</div>
+
+ </div>
+ <div class="col-12 md:col-6">
+  <div class="d-flex align-items-center justify-content-between">
+<div class="text-center">
+<div class="fs-lg fw-semibold">
+08:30
+</div>
+ <div class="fs-sm">
+  CAI
+</div>
+
+ </div>
+<div class="flex-grow-1 text-center px-3">
+<div class="fs-sm">
+  3h 20m
+</div>
+<hr class="my-1">
+<div class="fs-sm">
+  Direct
+</div>
+
+</div>
+<div class="text-center">
+<div class="fs-lg fw-semibold">
+  11:50
+</div>
+   <div class="fs-sm">
+    DXB
+  </div>
+  
+ </div>
+   </div>
+ </div>
+
+<div class="col-12 md:col-4 md:text-end text-center">
+<div class="fs-xl fw-semibold mb-2">EGP 4,500</div>
+<button type="button" class="btn-solid stylesearch fs-lg fw-semibold rounded-pill px-5">Select</button>
+  </div>
+   </div>
+  </div>
+
+
+<div class="flight-card bg-white border rounded-4 p-3" data-airline="Saudia" data-price="3900" data-stops="1">
+ <div class="row align-items-center g-3">
+<div class="col-12 md:col-2 text-center">
+ <i class="fa-solid fa-plane fs-2xl"></i>
+<div class="fs-sm fw-semibold">
+Saudia
+</div>
+ </div>
+
+<div class="col-12 md:col-6">
+<div class="d-flex align-items-center justify-content-between">
+<div class="text-center">
+
+<div class="fs-lg fw-semibold">
+06:15
+</div>
+<div class="fs-sm">
+CAI
+</div>
+
+</div>
+
+<div class="flex-grow-1 text-center px-3">
+<div class="fs-sm">6h 10m</div>
+<hr class="my-1">
+<div class="fs-sm">1 stop (JED)</div>
+</div>
+
+<div class="text-center">
+ <div class="fs-lg fw-semibold">14:25</div>
+ <div class="fs-sm">DXB</div>
+</div>
+</div>
+</div>
+
+<div class="col-12 md:col-4 md:text-end text-center">
+<div class="fs-xl fw-semibold mb-2">EGP 3,900</div>
+  <button type="button" class="btn-solid stylesearch fs-lg fw-semibold rounded-pill px-5">Select</button>
+ </div>
+ </div>
+</div>
+
+
+ <div class="flight-card bg-white border rounded-4 p-3" data-airline="Emirates" data-price="5200" data-stops="0">
+<div class="row align-items-center g-3">
+  <div class="col-12 md:col-2 text-center">
+<i class="fa-solid fa-plane fs-2xl"></i>
+<div class="fs-sm fw-semibold">Emirates</div>
+</div>
+<div class="col-12 md:col-6">
+<div class="d-flex align-items-center justify-content-between">
+  <div class="text-center">
+  <div class="fs-lg fw-semibold">13:00</div>
+<div class="fs-sm">CAI</div>
+</div>
+<div class="flex-grow-1 text-center px-3">
+<div class="fs-sm">2h 45m</div>
+ <hr class="my-1">
+   <div class="fs-sm">Direct</div>
+</div>
+ <div class="text-center">
+<div class="fs-lg fw-semibold">16:45</div>
+   <div class="fs-sm">DXB</div>
+</div>
+</div>
+</div>
+<div class="col-12 md:col-4 md:text-end text-center">
+<div class="fs-xl fw-semibold mb-2">EGP 5,200</div>
+<button type="button" class="btn-solid stylesearch fs-lg fw-semibold rounded-pill px-5">Select</button>
+ </div>
+ </div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+<!-- Start footer section -->
+
+<footer id="footer" class="footer fg-white text-center py-2">
+  <p class="mb-2 ">
+    © Copyright <strong>Ruya Dream Your Way</strong> All Rights Reserved
+  </p>
+
+<div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+<a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+    <i class="fa-brands fa-facebook-f" style="color: rgb(224, 222, 222);"></i>
+  </a>
+
+<a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+<i class="fa-brands fa-instagram" style="color: rgb(224, 222, 222);"></i>    </a>
+
+<a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+<i class="fa-brands fa-linkedin-in" style="color: rgb(224, 222, 222);"></i>
+  </a>
+
+</div>
+  <p class="mb-0 fs-md fw-semibold">
+    Designed by Ruya Team
+  </p>
+</footer>
+<!-- End footer section -->
+
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b22f437ff494f43ea012890/1ka08jv2o';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+
+<script type="module" src="js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="js/flights.js"></script>
+</body>
+</html>

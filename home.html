@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruya - Home</title>
+    <link rel="icon" href="./img/5.png">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="Home">
+
+<section class="hero">
+
+  <!-- Start navbar section -->
+  <nav id="navbar" class="navbar sm:navbar-expand fg-2 py-3 align-items-center">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img class="logo" src="./img/white.png" alt="Ruya">
+      </a>
+<div class=" d-flex align-items-center gap-2 ">
+  <a href="#faq" class="color-Flights nav-btn fs-lg fw-semibold px-10 py-3 my-5">FAQs</a>
+  <a href="#" onclick="Tawk_API.maximize(); return false;" class="color-Flights nav-btn fs-lg fw-semibold px-10 py-3 my-5">Support</a>
+ 
+</div>
+    </div>
+  </nav>
+  <!-- End navbar section -->
+
+  <!-- start header section -->
+  <div id="homeHeader" class="d-flex justify-content-center p-5">
+   <div class="headerContent text-center px-3">
+
+   <ul class="nav color-Flights d-inline-flex justify-content-center gap-2 px-10 py-3 my-5" role="tablist">
+   <li class="nav-item" role="presentation">
+   <button class="nav-link active fs-lg fw-semibold" data-bs-toggle="tab" data-bs-target="#flights" type="button" role="tab">Flights</button>
+    </li>
+    <li class="nav-item" role="presentation">
+    <button class="nav-link fs-lg fw-semibold" data-bs-toggle="tab" data-bs-target="#hotels" type="button" role="tab">Hotels</button>
+    </li>
+    </ul>
+
+  <div class="card shadow-lg rounded-9 p-7">
+   <div class="tab-content">
+
+  <div class="tab-pane show active" id="flights" role="tabpanel">
+
+    <div class="mb-5">
+    <label class="btn-check btn-outline fs-md fw-semibold btn-sm">
+    <input type="radio" name="trip" id="oneway" value="oneway"> One-way
+    </label>
+    <label class="btn-check btn-outline fs-md fw-semibold btn-sm">
+    <input type="radio" name="trip" id="roundtrip" value="roundtrip" checked> Round-trip
+    </label>
+    </div>
+
+   <div class="row g-2 align-items-center mb-5">
+
+  <div class="place-field col-12 md:col">
+  <input type="text" id="fromInput" class="form-control" placeholder="From" autocomplete="off" data-bs-toggle="menu">
+  <div class="menu">
+  <h6 class="menu-header">Popular cities</h6>
+   <button type="button" class="menu-item" data-value="Cairo (CAI)">Cairo (CAI)</button>
+    <button type="button" class="menu-item" data-value="Alexandria (HBE)">Alexandria (HBE)</button>
+    <button type="button" class="menu-item" data-value="Hurghada (HRG)">Hurghada (HRG)</button>
+    <button type="button" class="menu-item" data-value="Sharm El Sheikh (SSH)">Sharm El Sheikh (SSH)</button>
+    <button type="button" class="menu-item" data-value="Luxor (LXR)">Luxor (LXR)</button>
+    <button type="button" class="menu-item" data-value="Dubai (DXB)">Dubai (DXB)</button>
+    <button type="button" class="menu-item" data-value="Riyadh (RUH)">Riyadh (RUH)</button>
+   <button type="button" class="menu-item" data-value="Jeddah (JED)">Jeddah (JED)</button>
+    <button type="button" class="menu-item" data-value="Istanbul (IST)">Istanbul (IST)</button>
+    <button type="button" class="menu-item" data-value="London (LHR)">London (LHR)</button>
+    <button type="button" class="menu-item" data-value="Paris (CDG)">Paris (CDG)</button>
+    </div>
+    </div>
+
+<div class="col-auto">
+  <button type="button" id="swapBtn" class="btn-outline  rounded-circle">⇄</button>
+   </div>
+ <div class="place-field col-12 md:col">
+   <input type="text" id="toInput" class="form-control" placeholder="To" autocomplete="off" data-bs-toggle="menu">
+    <div class="menu">
+     <h6 class="menu-header">Popular cities</h6>
+    <button type="button" class="menu-item" data-value="Cairo (CAI)">Cairo (CAI)</button>
+    <button type="button" class="menu-item" data-value="Alexandria (HBE)">Alexandria (HBE)</button>
+   <button type="button" class="menu-item" data-value="Hurghada (HRG)">Hurghada (HRG)</button>
+    <button type="button" class="menu-item" data-value="Sharm El Sheikh (SSH)">Sharm El Sheikh (SSH)</button>
+    <button type="button" class="menu-item" data-value="Luxor (LXR)">Luxor (LXR)</button>
+    <button type="button" class="menu-item" data-value="Dubai (DXB)">Dubai (DXB)</button>
+    <button type="button" class="menu-item" data-value="Riyadh (RUH)">Riyadh (RUH)</button>
+    <button type="button" class="menu-item" data-value="Jeddah (JED)">Jeddah (JED)</button>
+    <button type="button" class="menu-item" data-value="Istanbul (IST)">Istanbul (IST)</button>
+   <button type="button" class="menu-item" data-value="London (LHR)">London (LHR)</button>
+   <button type="button" class="menu-item" data-value="Paris (CDG)">Paris (CDG)</button>
+    </div>
+    </div>
+
+<div class="col-12 md:col date-field">
+  <label for="departDate">Depart</label>
+  <input type="date" class="form-control" id="departDate">
+</div>
+
+<div class="col-12 md:col date-field" id="returnPart">
+  <label for="returnDate">Return</label>
+  <input type="date" class="form-control" id="returnDate">
+</div>
+    </div>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div class="form-field">
+    <input type="checkbox" id="direct" class="check">
+   <label for="direct">Direct only</label>
+  </div>
+
+<div class="d-flex flex-wrap align-items-center gap-3">
+    <select class="form-control w-auto" id="adults">
+    <option>1 Adult</option><option>2 Adults</option><option>3 Adults</option>
+    </select>
+  <select class="form-control w-auto" id="cabin">
+ <option>Economy</option><option>Premium Economy</option>
+ <option>Business</option><option>First Class</option>
+   </select>
+     <select class="form-control w-auto" id="payment">
+     <option>Cash payment</option><option>Bank transfer</option>
+     </select>
+<button type="button" id="flightsSearch" class="btn-solid stylesearch  fs-lg fw-semibold rounded-pill px-12">Search</button>              </div>
+   </div>
+   </div>
+
+<div class="tab-pane" id="hotels" role="tabpanel">
+<p class=" fs-lg fw-semibold">Where would you like to stay?</p>
+<div class="row g-2 mb-5">
+
+ <div class="place-field col-12 md:col-4">
+   <input type="text" id="hotelDest" class="form-control" placeholder="Destination" autocomplete="off" data-bs-toggle="menu">
+    <div class="menu">
+    <button type="button" class="menu-item" data-value="Cairo (CAI)">Cairo (CAI)</button>
+    <button type="button" class="menu-item" data-value="Alexandria (HBE)">Alexandria (HBE)</button>
+    <button type="button" class="menu-item" data-value="Hurghada (HRG)">Hurghada (HRG)</button>
+    <button type="button" class="menu-item" data-value="Sharm El Sheikh (SSH)">Sharm El Sheikh (SSH)</button>
+    <button type="button" class="menu-item" data-value="Luxor (LXR)">Luxor (LXR)</button>
+    <button type="button" class="menu-item" data-value="Dubai (DXB)">Dubai (DXB)</button>
+    <button type="button" class="menu-item" data-value="Riyadh (RUH)">Riyadh (RUH)</button>
+    <button type="button" class="menu-item" data-value="Jeddah (JED)">Jeddah (JED)</button>
+   <button type="button" class="menu-item" data-value="Istanbul (IST)">Istanbul (IST)</button>
+    <button type="button" class="menu-item" data-value="London (LHR)">London (LHR)</button>
+    <button type="button" class="menu-item" data-value="Paris (CDG)">Paris (CDG)</button>
+    </div>
+    </div>
+<div class="col-12 md:col-2 date-field">
+  <label for="checkIn">Check-in</label>
+  <input type="date" id="checkIn" class="form-control">
+</div>
+<div class="col-12 md:col-2 date-field">
+  <label for="checkOut">Check-out</label>
+  <input type="date" id="checkOut" class="form-control">
+</div>
+
+<div class="col-12 md:col-2">
+<select class="form-control" id="hotelGuests">
+  <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select>  
+ </div>
+
+<div class="col-12 md:col-2">
+<button type="button" id="hotelsSearch" class="btn-solid stylesearch rounded-pill fs-lg fw-semibold  w-100">Search</button>            
+</div>
+
+<div class="form-field">
+  <input type="checkbox" id="freeCancel" class="check">
+   <label for="freeCancel">Free cancellation</label>
+    </div>
+ </div>
+</div>
+ </div>
+
+    </div>
+  </div>
+</section>
+  <!-- end header section -->
+
+<!-- Start Top destinations  -->
+<section class="container my-12 py-5 home-sections text-center">
+  <h2 class="fs-3xl fw-bolder mb-8 fg-black">Top searched destinations</h2>
+
+<div class="dest-row">
+ <div class="dest-track d-flex">
+    
+    <a href="flights.html?to=Alexandria%20(HBE)" class="dest-card">
+      <img src="./img/destinations/alexandria.jpg" alt="Alexandria">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Alexandria</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 2,100</strong>
+      </div>
+    </a>
+    
+
+        <a href="flights.html?to=Hurghada%20(HRG)" class="dest-card">
+      <img src="./img/destinations/hurghada.jpg" alt="Hurghada">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Hurghada</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 3,400</strong>
+      </div>
+    </a>
+
+    <a href="flights.html?to=Sharm%20El%20Sheikh%20(SSH)" class="dest-card">
+      <img src="./img/destinations/sharm.jpg" alt="Sharm El Sheikh">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Sharm El Sheikh</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 3,200</strong>
+      </div>
+    </a>
+
+    <a href="flights.html?to=Luxor%20(LXR)" class="dest-card">
+      <img src="./img/destinations/luxor.jpg" alt="Luxor">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Luxor</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 2,800</strong>
+      </div>
+    </a>
+    <a href="flights.html?to=Dubai%20(DXB)" class="dest-card">
+      <img src="./img/destinations/dubai.jpg" alt="Dubai">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Dubai</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 8,500</strong>
+      </div>
+    </a>
+    <a href="flights.html?to=Jeddah%20(JED)" class="dest-card">
+      <img src="./img/destinations/jeddah.jpg" alt="Jeddah">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Jeddah</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 6,200</strong>
+      </div>
+    </a>
+
+    <a href="flights.html?to=Riyadh%20(RUH)" class="dest-card">
+      <img src="./img/destinations/riyadh.jpg" alt="Riyadh">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Riyadh</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 7,000</strong>
+      </div>
+    </a>
+
+    <a href="flights.html?to=Istanbul%20(IST)" class="dest-card">
+      <img src="./img/destinations/istanbul.jpg" alt="Istanbul">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Istanbul</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 9,200</strong>
+      </div>
+    </a>
+
+    <a href="flights.html?to=London%20(LHR)" class="dest-card">
+      <img src="./img/destinations/london.jpg" alt="London">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">London</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 14,500</strong>
+      </div>
+    </a>
+
+    <a href="flights.html?to=Paris%20(CDG)" class="dest-card">
+      <img src="./img/destinations/paris.jpg" alt="Paris">
+      <div class="dest-info">
+        <h3 class="fs-xl fw-semibold mb-1">Paris</h3>
+        <small>Flights from</small>
+        <strong class="d-block">EGP 13,800</strong>
+      </div>
+    </a>
+
+  </div>
+  </div>
+</section>
+
+
+
+
+<!-- Start Features section -->
+
+<section class="container py-5">
+  <div class="d-flex flex-row justify-content-center align-items-center gap-4 text-center">
+
+    <div class="flex-fill py-5 my-5 ">
+      <img src="./img/besthotels.png" alt="Travel deals" height="150">
+      <h5 class="mt-5 fs-lg fw-semibold ">The best hotel & flight deals in the<br> universe</h5>
+    </div>
+
+    <div class="flex-fill">
+      <img src="./img/pay.png" alt="Payment" height="150">
+      <h5 class="mt-5 fs-lg fw-semibold ">Flexible ways to pay</h5>
+    </div>
+
+    <div class="flex-fill">
+      <img src="./img/support.png" alt="Support" height="150">
+      <h5 class="mt-5 fs-lg fw-semibold ">Support that never sleeps,<br> we're with you 24/7</h5>
+    </div>
+
+  </div>
+</section>
+
+<!-- End Features section -->
+
+
+<!-- Start Frequently Asked section -->
+
+<section id="faq" class="py-5 px-3 bg-white my-12">
+  <div class="container my-10">
+  <div class="text-center">
+    <h2 class=" fs-3xl fw-bolder mb-8 ">Frequently Asked Questions</h2>
+  </div>
+
+<div class="g-col-12 lg:g-col-8 bg-white">
+
+<div class="accordion  d-flex flex-column gap-6 " >
+<details class="accordion-item bg-white border-0 rounded-3 shadow-sm" name="faq" open>
+ <summary class="accordion-header bg-white fg-black fs-lg fw-medium ">
+ What is Ruya?
+  <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+   </summary>
+<div class="accordion-body fg-black fw-medium  fs-md">Ruya is your gateway to unforgettable journeys. Compare flights, hotels, and travel deals in one place to find the best options for your next adventure. Dream Your Way.</div>
+</details>
+
+<details class="accordion-item bg-white border-0 rounded-3 shadow-sm" name="faq">
+
+<summary class="accordion-header bg-white fg-black fs-lg fw-medium">
+How reliable is Ruya, and what support do you offer?
+ <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+</summary>
+  <div class="accordion-body fg-black fw-medium  fs-md">Ruya helps you find trusted travel deals and compare options from different providers. Our support team is here to assist you with booking inquiries, changes, and travel-related questions.</div>
+  </details>
+<details class="accordion-item bg-white border-0 rounded-3 shadow-sm" name="faq">
+<summary class="accordion-header bg-white fg-black fs-lg fw-medium">
+What is booking through Ruya?
+    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+</summary>
+<div class="accordion-body fg-black fw-medium  fs-md">Ruya helps you compare travel options and find the right deals. When you choose a flight or hotel, you can continue to the provider's website to complete your booking and payment.</div>
+</details>
+
+ <details class="accordion-item bg-white border-0 rounded-3 shadow-sm" name="faq">
+<summary class="accordion-header bg-white fg-black fs-lg fw-medium">
+How does Ruya help me find the best flight prices?
+ <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+</summary>
+<div class="accordion-body fg-black fw-medium  fs-md">Ruya compares flight prices from different airlines and travel providers in one place. We help you explore available options, compare fares, and find the best deals for your journey.</div>
+</details>
+
+<details class="accordion-item bg-white border-0 rounded-3 shadow-sm" name="faq">
+<summary class="accordion-header bg-white fg-black fs-lg fw-medium">
+What makes Ruya special?
+  <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+</summary>
+ <div class="accordion-body fg-black fw-medium  fs-md">Ruya makes travel planning easier by bringing flights, hotels, and travel deals together in one place. Our goal is to help travelers discover new destinations, compare options, and plan their next adventure with ease.</div>
+</details>
+
+</div>
+</div>
+ </div>
+  </div>
+</section>
+
+<!-- End Frequently Asked section -->
+
+
+
+<!-- Start footer section -->
+
+<footer id="footer" class="footer fg-white text-center py-2">
+  <p class="mb-2 ">
+    © Copyright <strong>Ruya Dream Your Way</strong> All Rights Reserved
+  </p>
+
+  <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+    <a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+    <i class="fa-brands fa-facebook-f" style="color: rgb(224, 222, 222);"></i>
+    </a>
+
+    <a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+<i class="fa-brands fa-instagram" style="color: rgb(224, 222, 222);"></i>    </a>
+
+    <a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+<i class="fa-brands fa-linkedin-in" style="color: rgb(224, 222, 222);"></i>
+    </a>
+
+  </div>
+  <p class="mb-0 fs-md fw-semibold">
+    Designed by Ruya Team
+  </p>
+</footer>
+<!-- End footer section -->
+
+ <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b22f437ff494f43ea012890/1ka08jv2o';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+<script type="module" src="js/bootstrap.bundle.min.js"></script>
+<script src="js/home.js"></script>
+
+</body>
+</html>

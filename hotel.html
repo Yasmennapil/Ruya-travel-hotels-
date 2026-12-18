@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruya - Hotels</title>
+    <link rel="icon" href="./img/5.png">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="Services">
+
+<!-- Start navbar section -->
+<nav id="navbar" class="navbar results-nav align-items-center">
+<div class="container-fluid d-flex align-items-center justify-content-between">
+<a class="navbar-brand d-flex align-items-center" href="#">
+<img class="logo" src="./img/black.png" alt="Ruya">
+   </a>
+
+<div class=" d-flex align-items-center gap-2 ">
+  <a href="home.html" class="color-Flights navcolor colornav fs-lg fw-semibold px-10 py-3 my-5">HOME</a>
+  <a href="home.html#faq" class="color-Flights navcolor colornav fs-lg fw-semibold px-10 py-3 my-5">FAQs</a>
+  <a href="#" onclick="Tawk_API.maximize(); return false;" class="color-Flights navcolor colornav fs-lg fw-semibold px-10 py-3 my-5">Support</a>
+</div>
+  </div>
+  </nav>
+<!-- End navbar section -->
+
+<!--Start searchBar -->
+<div class="bg-white border py-4" id="searchBar">
+ <div class="container">
+
+<div class="row g-2 align-items-end">
+
+<div class="col-12 md:col-3 position-relative">
+<label for="hotelDest" class="form-label">Destination</label>
+<input type="text" id="hotelDest" class="form-control" placeholder="Destination" autocomplete="off" data-bs-toggle="menu">
+<div class="menu">
+   <button type="button" class="menu-item" data-value="Cairo (CAI)">Cairo (CAI)</button>
+   <button type="button" class="menu-item" data-value="Alexandria (HBE)">Alexandria (HBE)</button>
+   <button type="button" class="menu-item" data-value="Hurghada (HRG)">Hurghada (HRG)</button>
+   <button type="button" class="menu-item" data-value="Sharm El Sheikh (SSH)">Sharm El Sheikh (SSH)</button>
+   <button type="button" class="menu-item" data-value="Luxor (LXR)">Luxor (LXR)</button>
+   <button type="button" class="menu-item" data-value="Dubai (DXB)">Dubai (DXB)</button>
+   <button type="button" class="menu-item" data-value="Riyadh (RUH)">Riyadh (RUH)</button>
+   <button type="button" class="menu-item" data-value="Jeddah (JED)">Jeddah (JED)</button>
+   <button type="button" class="menu-item" data-value="Istanbul (IST)">Istanbul (IST)</button>
+   <button type="button" class="menu-item" data-value="London (LON)">London (LON)</button>
+   <button type="button" class="menu-item" data-value="Paris (PAR)">Paris (PAR)</button>
+</div>
+</div>
+
+<div class="col-12 md:col-2">
+<label for="checkIn" class="form-label ">Check-in</label>
+ <input type="date" id="checkIn" class="form-control">
+ </div>
+
+<div class="col-12 md:col-2">
+   <label for="checkOut" class="form-label">Check-out</label>
+    <input type="date" id="checkOut" class="form-control">
+     </div>
+
+        <div class="col-12 md:col-2">
+          <label for="hotelGuests" class="form-label">Guests</label>
+          <select id="hotelGuests" class="form-control">
+            <option>1 Guest</option><option>2 Guests</option>
+            <option>3 Guests</option><option>4 Guests</option>
+          </select>
+        </div>
+
+<div class="col-12 md:col-1">
+<label for="hotelRooms" class="form-label">Rooms</label>
+   <select id="hotelRooms" class="form-control">
+  <option>1</option><option>2</option><option>3</option>
+   </select>
+ </div>
+
+<div class="col-12 md:col-2">
+  <button type="button" id="searchBtn" class="btn-solid stylesearch fs-lg fw-semibold  rounded-pill w-100">Search</button>
+   </div>
+
+      </div>
+
+  <div class="d-flex gap-2 mt-3">
+    <label class="d-flex align-items-center gap-2">
+   <input type="checkbox" id="freeCancel"> Free cancellation
+     </label>
+      </div>
+
+    </div>
+  </div>
+
+
+<div class="container py-4">
+<div class="row g-4">
+
+<!-- Filters -->
+ <div class="col-12 md:col-3">
+<aside id="filters" class="bg-white border rounded-4 p-4">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h2 class="fs-lg fw-semibold mb-0">Filters</h2>
+ <a href="#" id="resetFilters" class="fs-md fw-semibold resetcolor ">Reset</a>
+</div>
+
+<div class="filter-group mb-4">
+ <div class="fw-semibold mb-2">Star rating</div>
+    <label class="d-flex align-items-center gap-2 mb-1">
+    <input type="checkbox" name="stars" value="5"> 5 stars
+     </label>
+     <label class="d-flex align-items-center gap-2 mb-1">
+    <input type="checkbox" name="stars" value="4"> 4 stars
+    </label>
+     <label class="d-flex align-items-center gap-2 mb-1">
+    <input type="checkbox" name="stars" value="3"> 3 stars
+      </label>
+</div>
+
+
+<div class="filter-group mb-4">
+   <div class="fw-semibold mb-2">Max price per night</div>
+  <input type="range" class="form-range" id="priceRange" min="500" max="10000" step="500" value="10000">
+   <div class="fs-sm">Up to <span id="priceCur">EGP</span> <span id="priceValue">10,000</span></div>
+</div>
+
+
+<div class="filter-group mb-4">
+  <div class="fw-semibold mb-2">Guest rating</div>
+   <label class="d-flex align-items-center gap-2 mb-1">
+<input type="radio" name="rating" value="0" checked> Any
+   </label>
+   <label class="d-flex align-items-center gap-2 mb-1">
+<input type="radio" name="rating" value="4.5"> 4.5+ Excellent
+   </label>
+   <label class="d-flex align-items-center gap-2 mb-1">
+    <input type="radio" name="rating" value="4"> 4+ Very good
+     </label>
+ <label class="d-flex align-items-center gap-2 mb-1">
+  <input type="radio" name="rating" value="3.5"> 3.5+ Good
+   </label>
+</div>
+
+
+<div class="filter-group" id="amenitiesGroup">
+ <div class="fw-semibold mb-2">Amenities</div>
+ <label class="d-flex align-items-center gap-2 mb-1">
+<input type="checkbox" name="amenity" value="wifi"> Free Wi-Fi
+</label>
+  <label class="d-flex align-items-center gap-2 mb-1">
+ <input type="checkbox" name="amenity" value="pool"> Pool
+   </label>
+    <label class="d-flex align-items-center gap-2 mb-1">
+ <input type="checkbox" name="amenity" value="breakfast"> Breakfast included
+   </label>
+ <label class="d-flex align-items-center gap-2 mb-1">
+<input type="checkbox" name="amenity" value="parking"> Parking
+   </label>
+    </div>
+     </aside> 
+</div>
+   
+
+<div class="col-12 md:col-9">
+<div id="banner" class="bg-white border rounded-4 p-3 mb-3 d-flex align-items-center gap-3">
+<i class="fa-solid fa-hotel fs-2xl"></i>
+<div>
+ <div class="fw-semibold" id="routeTitle">Hotels</div>
+<div class="fs-sm" id="routeInfo">Select your preferred hotel</div>
+ <div class="fs-sm fw-semibold d-none" id="cancelBadge">
+ <i class="fa-solid fa-circle-check"></i> Free cancellation only
+</div>
+ </div>
+</div>
+
+<div id="sortTabs" class="row g-2 mb-3">
+<div class="col-4">
+ <button type="button" class="sort-tab active w-100 text-start bg-white border rounded-3 p-3">
+<span class="d-block fw-semibold">Recommended</span>
+<small>EGP 2,800 · 4.5 ★</small>
+</button>
+</div>
+<div class="col-4">
+<button type="button" class="sort-tab w-100 text-start bg-white border rounded-3 p-3">
+  <span class="d-block fw-semibold">Cheapest</span>
+<small>EGP 1,200 · 3.8 ★</small>
+</button>
+</div>
+<div class="col-4">
+<button type="button" class="sort-tab w-100 text-start bg-white border rounded-3 p-3">
+<span class="d-block fw-semibold">Top rated</span>
+ <small>EGP 4,900 · 4.9 ★</small>
+</button>
+   </div>
+ </div>
+
+<!-- Hotels -->
+<div id="hotelsList" class="d-flex flex-column gap-3">
+<!-- <div class="hotel-card bg-white border rounded-4 p-3" data-name="Nile View Hotel" data-city="Cairo" data-price="2800" data-stars="4" data-rating="4.5" data-amenities="wifi,pool,breakfast" data-cancel="1">
+<div class="row align-items-center g-3">
+<div class="col-12 md:col-3">
+<img src="" alt="Nile View Hotel" class="w-100 rounded-3 hotel-img">
+</div>
+
+ <div class="col-12 md:col-6">
+  <div class="fs-lg fw-semibold">Nile View Hotel</div>
+
+  <div class="fs-sm mb-1">
+  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    · Cairo
+   </div>
+  
+<div class="fs-sm mb-2"><i class="fa-solid fa-location-dot"></i> Downtown, 1.2 km from center</div>
+ <div class="fs-sm">
+   <span class="me-2"> <i class="fa-solid fa-wifi"></i> Wi-Fi</span>
+  <span class="me-2"><i class="fa-solid fa-person-swimming"></i> Pool</span>
+   <span><i class="fa-solid fa-mug-hot"></i> Breakfast</span>
+ </div>
+ <div class="fs-sm fw-semibold mt-2"><i class="fa-solid fa-circle-check"></i> Free cancellation</div>
+ </div>
+   <div class="col-12 md:col-3 md:text-end text-center">
+   <div class="fs-sm fw-semibold mb-1">4.5 ★ Excellent</div>
+    <div class="fs-xl fw-semibold">EGP 2,800</div>
+  <div class="fs-sm mb-2">per night</div>
+  <button type="button" class="btn-solid stylesearch fs-lg fw-semibold rounded-pill px-5">Select</button>
+  </div>
+</div>
+</div> -->
+
+
+<!-- <div class="hotel-card bg-white border rounded-4 p-3" data-name="City Inn" data-city="Cairo" data-price="1200" data-stars="3" data-rating="3.8" data-amenities="wifi" data-cancel="0">
+ <div class="row align-items-center g-3">
+ <div class="col-12 md:col-3">
+                <img src="" alt="City Inn" class="w-100 rounded-3 hotel-img">
+              </div>
+              <div class="col-12 md:col-6">
+                <div class="fs-lg fw-semibold">City Inn</div>
+                <div class="fs-sm mb-1">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  · Cairo
+                </div>
+                <div class="fs-sm mb-2"><i class="fa-solid fa-location-dot"></i> Ramses, 3.0 km from center</div>
+                <div class="fs-sm">
+                  <span><i class="fa-solid fa-wifi"></i> Wi-Fi</span>
+                </div>
+              </div>
+              <div class="col-12 md:col-3 md:text-end text-center">
+                <div class="fs-sm fw-semibold mb-1">3.8 ★ Good</div>
+                <div class="fs-xl fw-semibold">EGP 1,200</div>
+                <div class="fs-sm mb-2">per night</div>
+                <button type="button" class="btn-solid stylesearch fs-lg fw-semibold rounded-pill px-5">Select</button>
+              </div>
+            </div>
+</div> -->
+
+<!-- <div class="hotel-card bg-white border rounded-4 p-3" data-name="Grand Palace Resort" data-city="Cairo" data-price="4900" data-stars="5" data-rating="4.9" data-amenities="wifi,pool,breakfast,parking" data-cancel="1">
+
+<div class="row align-items-center g-3">
+   <div class="col-12 md:col-3">
+                <img src="" alt="Grand Palace Resort" class="w-100 rounded-3 hotel-img">
+              </div>
+              <div class="col-12 md:col-6">
+                <div class="fs-lg fw-semibold">Grand Palace Resort</div>
+                <div class="fs-sm mb-1">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  · Cairo
+                </div>
+                <div class="fs-sm mb-2"><i class="fa-solid fa-location-dot"></i> Zamalek, 0.8 km from center</div>
+                <div class="fs-sm">
+                  <span class="me-2"><i class="fa-solid fa-wifi"></i> Wi-Fi</span>
+                  <span class="me-2"><i class="fa-solid fa-person-swimming"></i> Pool</span>
+                  <span class="me-2"><i class="fa-solid fa-mug-hot"></i> Breakfast</span>
+                  <span><i class="fa-solid fa-square-parking"></i> Parking</span>
+                </div>
+                <div class="fs-sm fw-semibold mt-2"><i class="fa-solid fa-circle-check"></i> Free cancellation</div>
+              </div>
+              <div class="col-12 md:col-3 md:text-end text-center">
+                <div class="fs-sm fw-semibold mb-1">4.9 ★ Exceptional</div>
+                <div class="fs-xl fw-semibold">EGP 4,900</div>
+                <div class="fs-sm mb-2">per night</div>
+                <button type="button" class="btn-solid stylesearch fs-lg fw-semibold rounded-pill px-5">Select</button>
+</div> -->
+ </div>
+</div>
+
+ </div>    
+ </div>
+  </div>
+  </div>
+
+  <!-- Start footer section -->
+
+<footer id="footer" class="footer fg-white text-center py-2 mt-4">
+  <p class="mb-2 ">
+    © Copyright <strong>Ruya Dream Your Way</strong> All Rights Reserved
+  </p>
+
+<div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+<a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+    <i class="fa-brands fa-facebook-f" style="color: rgb(224, 222, 222);"></i>
+</a>
+
+    <a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+<i class="fa-brands fa-instagram" style="color: rgb(224, 222, 222);"></i>    </a>
+
+    <a href="#" class="border border-white rounded-circle d-flex justify-content-center align-items-center p-2 text-decoration-none">
+<i class="fa-brands fa-linkedin-in" style="color: rgb(224, 222, 222);"></i>
+    </a>
+
+</div>
+  <p class="mb-0 fs-md fw-semibold">
+    Designed by Ruya Team
+  </p>
+</footer>
+<!-- End footer section -->
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b22f437ff494f43ea012890/1ka08jv2o';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+
+
+<script type="module" src="js/bootstrap.bundle.min.js"></script>
+<script src="js/hotel.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruya</title>
+    <link rel="icon" href="./img/5.png">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="Index">
+
+<!-- Start navbar section -->
+<nav id="navbar" class="navbar sm:navbar-expand fg-2 py-3 align-items-center">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+  <img class="logo" src="./img/white.png" alt="Ruya">
+ 
+ <div class="d-none md:d-flex align-items-center gap-3 fg-white fs-2xl fw-semibold text-capitalize">
+  Plan your trip
+  <i class="fa-solid fa-arrow-right arrow-point " style="color:#5bafa4;"></i>
+</div>
+
+  <div  class="ButtonRegistration d-flex align-items-center gap-3 me-4 ">
+    <button type="button" class="fs-lg fw-bolder" data-bs-toggle="dialog" data-bs-target="#signupdialog">Sign Up</button>
+    <button type="button" class="fs-lg fw-bolder btn-login" data-bs-toggle="dialog" data-bs-target="#logindialog">Log in</button>
+  </div>
+
+
+
+  </div>
+</nav>
+<!-- End navbar section -->
+
+<!-- start header section -->
+
+  <div id="header" class="d-flex justify-content-start p-5 ">
+   <div class="headerContent text-center px-3 m-5 w-50">
+    <p class="fs-xl lh-sm text-start fg-white">Welcome </p>
+    <h1 class="fs-6xl lh-sm fg-white text-start fw-semibold pb-4 text-capitalize">Ruya</h1>
+    <p class="fs-xl fw-semibold lh-md text-start fg-white ">Discover breathtaking destinations, create unforgettable memories</p>
+    <p class="fs-md text-start fw-semibold fg-white ">Ruya makes planning your trip simple. Explore destinations, book your stay, and travel with confidence.</p>
+  
+<!-- signup -->
+<dialog class="dialog fg-white ButtonRegistration" id="signupdialog" aria-labelledby="signupDialogLabel">
+  <div class="dialog-header">
+    <h1 class=" d-flex justify-content-center" id="signupDialogLabel">Create Account</h1>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <div class="dialog-body">
+   <div class="input-group">
+  <span class="input-group-text fg-black">First and last name</span>
+  <input type="text" id="firstName"aria-label="First name" class="form-control">
+  <input type="text" id="lastName" aria-label="Last name" class="form-control">
+</div>
+<div>
+  <label for="emailInput" class="form-label d-flex justify-content-start fg-white mt-4">Email address</label>
+  <label class="form-control form-adorn form-adorn-end">
+    <div class="form-adorn-icon" aria-hidden="true">
+      <svg class="bi" width="16" height="16"><use href="#envelope" /></svg>
+    </div>
+    <input type="email" class="form-ghost" id="emailInput" placeholder="you@example.com">
+  </label>
+</div>
+<div>
+  <label for="password1" class="form-label d-flex justify-content-start fg-white mt-4">Password</label>
+  <input type="password" class="form-control" id="password1" placeholder="Enter password">
+  <div class="strength" data-bs-strength>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+  </div>
+</div>
+<div class="mb-3">
+  <label for="signupBirth" class="form-label d-flex justify-content-start fg-white mt-4">Birth date</label>
+  <input type="date" class="form-control" id="signupBirth" required>
+</div>
+<p id="signupError" class="form-error d-none mt-3"></p>
+  </div>
+  <div class="dialog-footer">
+    
+    <button type="button" id="signupBtn" class="fs-lg fw-semibold">Create Account</button>
+  </div>
+
+</dialog>
+
+
+   </div>
+  </div>
+
+<!-- login -->
+
+<dialog class="dialog fg-white ButtonRegistration" id="logindialog" aria-labelledby="loginDialogLabel">
+  <div class="dialog-header">
+    <h1 class=" d-flex justify-content-center" id="loginDialogLabel">Welcome Back</h1>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <div class="dialog-body">
+<div>
+  <label for="loginEmail" class="form-label d-flex justify-content-start fg-white mt-4">Email address</label>
+  <label class="form-control form-adorn form-adorn-end">
+    <div class="form-adorn-icon" aria-hidden="true">
+      <svg class="bi" width="16" height="16"><use href="#envelope" /></svg>
+    </div>
+    <input type="email" class="form-ghost" id="loginEmail" placeholder="you@example.com">
+  </label>
+</div>
+<div>
+  <label for="loginPassword" class="form-label d-flex justify-content-start fg-white mt-4">Password</label>
+  <input type="password" class="form-control" id="loginPassword" placeholder="Enter password">
+  <div class="strength" data-bs-strength>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+  </div>
+</div>
+<p id="loginError" class="form-error d-none mt-3"></p>
+  </div>
+  <div class="dialog-footer">
+    <button type="button" id="loginBtn" class="fs-lg fw-semibold ">Log in</button>
+  </div>
+</dialog>
+  
+<!-- end header section -->
+
+
+<script type="module" src="js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="js/main.js"></script>
+</body>
+</html>
